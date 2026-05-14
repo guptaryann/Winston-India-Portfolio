@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NPD Projects | Winston India</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; background: #0a0f1a; color: #e5e7eb; }
+    a { text-decoration: none; color: inherit; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; background: rgba(10,15,26,0.95); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .nav-back { color: #9ca3af; font-size: 14px; transition: color 0.2s; } .nav-back:hover { color: white; }
+    .nav-title { font-size: 14px; color: #9ca3af; }
+    .page-container { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+    .page-number { display: inline-block; font-size: 13px; font-weight: 700; color: #6366f1; margin-bottom: 12px; letter-spacing: 2px; background: rgba(99,102,241,0.15); padding: 4px 10px; border-radius: 4px; }
+    h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { color: #9ca3af; margin-bottom: 48px; }
+
+    .context-strip { background: rgba(99,102,241,0.07); border: 1px solid rgba(99,102,241,0.2); border-radius: 12px; padding: 22px 26px; margin-bottom: 40px; font-size: 14px; color: #9ca3af; line-height: 1.7; }
+    .context-strip strong { color: #e5e7eb; }
+
+    .npd-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 16px; padding: 36px; margin-bottom: 28px; transition: border-color 0.3s; }
+    .npd-card:hover { border-color: rgba(99,102,241,0.4); }
+    .npd-card.featured { border-color: rgba(99,102,241,0.35); background: rgba(99,102,241,0.04); }
+
+    .npd-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; gap: 20px; }
+    .npd-title-block { }
+    .npd-badge { display: inline-block; font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #6366f1; background: rgba(99,102,241,0.15); padding: 3px 10px; border-radius: 4px; margin-bottom: 8px; }
+    .npd-badge.green { color: #22c55e; background: rgba(34,197,94,0.15); }
+    .npd-badge.amber { color: #f59e0b; background: rgba(245,158,11,0.15); }
+    .npd-title-block h2 { font-size: 22px; font-weight: 700; }
+    .npd-title-block .sub { font-size: 14px; color: #6b7280; margin-top: 2px; }
+    .npd-icon { font-size: 40px; flex-shrink: 0; }
+
+    .npd-body { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+    .npd-col h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #6b7280; margin-bottom: 14px; }
+    .step-list { list-style: none; display: flex; flex-direction: column; gap: 0; }
+    .step-item { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); align-items: flex-start; }
+    .step-item:last-child { border-bottom: none; }
+    .step-num { width: 24px; height: 24px; border-radius: 50%; background: rgba(99,102,241,0.2); color: #6366f1; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+    .step-text { font-size: 13.5px; color: #9ca3af; line-height: 1.55; }
+    .step-text strong { color: #e5e7eb; }
+
+    .outcome-box { background: rgba(34,197,94,0.07); border: 1px solid rgba(34,197,94,0.2); border-radius: 10px; padding: 18px 20px; }
+    .outcome-box h4 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #22c55e; margin-bottom: 10px; }
+    .outcome-box p { font-size: 13.5px; color: #9ca3af; line-height: 1.65; }
+    .outcome-box .highlight { color: #e5e7eb; font-weight: 600; }
+
+    .vendor-link { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 13px; color: #6366f1; background: rgba(99,102,241,0.1); padding: 8px 16px; border-radius: 8px; border: 1px solid rgba(99,102,241,0.25); transition: all 0.2s; }
+    .vendor-link:hover { background: rgba(99,102,241,0.2); }
+
+    .winston-bridge { background: rgba(245,158,11,0.07); border-left: 4px solid #f59e0b; border-radius: 8px; padding: 18px 22px; margin-top: 20px; font-size: 13.5px; color: #9ca3af; line-height: 1.65; }
+    .winston-bridge strong { color: #f59e0b; }
+
+    .page-nav { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .nav-link { padding: 12px 24px; border-radius: 8px; font-size: 14px; transition: all 0.2s ease; color: #9ca3af; }
+    .nav-link:hover { color: white; background: rgba(255,255,255,0.05); }
+    .nav-link.primary { background: #6366f1; color: white; }
+    .nav-link.primary:hover { background: #4f46e5; }
+
+    @media (max-width: 768px) {
+      .page-container { padding: 40px 20px; }
+      .nav-bar { padding: 16px 20px; }
+      .npd-body { grid-template-columns: 1fr; }
+      .npd-header { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <a href="winston-case.html" class="nav-back">← Back to Overview</a>
+    <span class="nav-title">01 · NPD at Tata 1mg</span>
+  </nav>
+  <div class="page-container">
+    <span class="page-number">01</span>
+    <h1>New Product Development at Tata 1mg</h1>
+    <p class="page-subtitle">3 products · Operations · Real timelines, real decisions</p>
+
+    <div class="context-strip">
+      <strong>Context:</strong> As an Operations Analyst intern at Tata 1mg, I handled  NPD operations for three health supplement launches spanning vendor onboarding, feasibility analysis, quality coordination, and a full vendor migration. Each project required cross-functional coordination between procurement, quality, and product teams under tight go-live timelines.
+    </div>
+
+    <!-- PRODUCT 1 -->
+    <div class="npd-card">
+      <div class="npd-header">
+        <div class="npd-title-block">
+          <span class="npd-badge green">Launched</span>
+          <h2>ACV Effervescent Tablet</h2>
+          <div class="sub">Apple Cider Vinegar · New SKU Launch · Operations Lead</div>
+        </div>
+        <div class="npd-icon"></div>
+      </div>
+      <div class="npd-body">
+        <div class="npd-col">
+          <h4>What I did</h4>
+          <ul class="step-list">
+            <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Vendor briefing & sampling coordination</strong> issued technical briefs to shortlisted vendors, tracked sample timelines and QC feedback loops</div></li>
+            <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Packaging & compliance tracking</strong> coordinated between product and regulatory teams to ensure labelling, FSSAI compliance and artwork sign-off were on schedule</div></li>
+            <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Launch readiness tracker</strong> maintained a stage-gate tracker covering procurement → manufacturing → inbound → QC → listing, with SLA flagging for each milestone</div></li>
+            <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Inbound inventory coordination</strong> managed first purchase order, tracked delivery TAT, handled discrepancies in batch documentation</div></li>
+          </ul>
+        </div>
+        <div class="npd-col">
+          <h4>Outcome</h4>
+          <div class="outcome-box">
+            <h4>Result</h4>
+            <p>Product launched on Tata 1mg platform within timeline. <span class="highlight">Zero SLA breaches</span> on milestone dates during my ownership phase. Vendor relationship established for repeat orders.</p>
+          </div>
+          <div class="winston-bridge">
+            <strong>Winston relevance:</strong> Winston launches new Beauty Tech SKUs regularly the same stage-gate ops discipline (vendor → sample → QC → inbound → listing) applies directly to their product pipeline.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 2 -->
+    <div class="npd-card">
+      <div class="npd-header">
+        <div class="npd-title-block">
+          <span class="npd-badge">Launched + Feasibility</span>
+          <h2>Probiotics 50 Billion</h2>
+          <div class="sub">+ 70 Billion Variant Feasibility Study</div>
+        </div>
+        <div class="npd-icon"></div>
+      </div>
+      <div class="npd-body">
+        <div class="npd-col">
+          <h4>What I did</h4>
+          <ul class="step-list">
+            <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>50B launch ops</strong> managed vendor briefing, sample evaluation, and inbound QC documentation</div></li>
+            <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>70B feasibility analysis</strong> cost delta modelling between 50B and 70B formulation: raw material cost uplift, MOQ threshold shifts, shelf-life impact, and vendor capability assessment</div></li>
+            <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Vendor quote benchmarking</strong> gathered and structured quotes from 3 vendors for the 70B variant, built a comparison matrix on cost, lead time, and batch size</div></li>
+            <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Go / No-go recommendation</strong> presented structured feasibility output with data-backed recommendation on whether to proceed with 70B development</div></li>
+          </ul>
+        </div>
+        <div class="npd-col">
+          <h4>Outcome</h4>
+          <div class="outcome-box">
+            <h4>Result</h4>
+            <p>50B SKU launched successfully. 70B feasibility report delivered with <span class="highlight">cost-benefit breakdown and clear vendor shortlist</span> for procurement team's decision-making.</p>
+          </div>
+          <div class="winston-bridge">
+            <strong>Winston relevance:</strong> Winston's China inbound ops involves exactly this evaluating whether to add a new variant or product line based on supplier feasibility. Same framework, different category.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCT 3 HERO -->
+    <div class="npd-card featured">
+      <div class="npd-header">
+        <div class="npd-title-block">
+          <span class="npd-badge amber">Vendor Migration</span>
+          <h2>Magnesium Glycinate</h2>
+          <div class="sub">Vendor Shift Project · MCDM-Backed Decision</div>
+        </div>
+        <div class="npd-icon"></div>
+      </div>
+      <div class="npd-body">
+        <div class="npd-col">
+          <h4>What I did</h4>
+          <ul class="step-list">
+            <li class="step-item"><div class="step-num">1</div><div class="step-text"><strong>Performance gap identification</strong> flagged rising return counts and lead time slippage from incumbent vendor through data analysis; built the case for a vendor review</div></li>
+            <li class="step-item"><div class="step-num">2</div><div class="step-text"><strong>Data collection & validation</strong> collected 6 operational metrics across 30 vendors: %GMV, TAT for First Order, Lead Time, CCPC, Return Count, Goods Count</div></li>
+            <li class="step-item"><div class="step-num">3</div><div class="step-text"><strong>Hybrid MCDM evaluation</strong> applied Fuzzy AHP for criteria weighting + TOPSIS for vendor ranking. Full methodology documented in <a href="winston-03-vendor.html" style="color:#6366f1;">Section 03 →</a></div></li>
+            <li class="step-item"><div class="step-num">4</div><div class="step-text"><strong>Vendor shift recommendation</strong> delivered ranked vendor matrix with top-3 shortlist and transition plan covering trial batch, buffer stock, and quality sign-off timeline</div></li>
+          </ul>
+        </div>
+        <div class="npd-col">
+          <h4>Outcome</h4>
+          <div class="outcome-box">
+            <h4>Result</h4>
+            <p>Data-backed vendor shift recommendation delivered with <span class="highlight">TOPSIS score of 0.815 for top vendor</span>. Procurement team provided with objective ranking removing subjective bias from sourcing decision.</p>
+          </div>
+          <a href="winston-03-vendor.html" class="vendor-link">
+            See full MCDM methodology → Section 03
+          </a>
+          <div class="winston-bridge" style="margin-top:14px;">
+            <strong>Winston relevance:</strong> This is Winston's China sourcing problem, solved. Evaluating Chinese OEM manufacturers across cost, lead time, MOQ, quality this exact framework applies directly.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-nav">
+      <a href="winston-case.html" class="nav-link">← Overview</a>
+      <a href="winston-03-vendor.html" class="nav-link primary">Vendor Evaluation →</a>
+    </div>
+  </div>
+</body>
+</html>

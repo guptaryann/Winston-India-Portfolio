@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lean Six Sigma | Winston India</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; background: #0a0f1a; color: #e5e7eb; }
+    a { text-decoration: none; color: inherit; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; background: rgba(10,15,26,0.95); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .nav-back { color: #9ca3af; font-size: 14px; transition: color 0.2s; } .nav-back:hover { color: white; }
+    .nav-title { font-size: 14px; color: #9ca3af; }
+    .page-container { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+    .page-number { display: inline-block; font-size: 13px; font-weight: 700; color: #6366f1; margin-bottom: 12px; letter-spacing: 2px; background: rgba(99,102,241,0.15); padding: 4px 10px; border-radius: 4px; }
+    h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { color: #9ca3af; margin-bottom: 48px; }
+
+    .cert-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08)); border: 1px solid rgba(99,102,241,0.3); border-radius: 16px; padding: 32px; margin-bottom: 48px; gap: 24px; }
+    .cert-left { }
+    .cert-label { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #9ca3af; margin-bottom: 8px; }
+    .cert-title { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+    .cert-sub { font-size: 14px; color: #9ca3af; }
+    .cert-badge { text-align: center; padding: 20px 28px; background: rgba(99,102,241,0.2); border-radius: 12px; border: 1px solid rgba(99,102,241,0.3); flex-shrink: 0; }
+    .cert-sigma { font-size: 48px; font-weight: 700; color: #a5b4fc; line-height: 1; }
+    .cert-badge-label { font-size: 12px; color: #9ca3af; margin-top: 4px; }
+
+    .section-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .section-sub { font-size: 14px; color: #9ca3af; margin-bottom: 28px; }
+
+    .problem-selector { display: flex; gap: 12px; margin-bottom: 28px; flex-wrap: wrap; }
+    .prob-btn { padding: 10px 18px; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid rgba(255,255,255,0.12); background: transparent; color: #9ca3af; transition: all 0.2s; font-family: inherit; }
+    .prob-btn.active { background: #6366f1; border-color: #6366f1; color: white; }
+    .prob-btn:hover:not(.active) { border-color: #6366f1; color: white; }
+
+    .dmaic-container { display: none; }
+    .dmaic-container.active { display: block; }
+
+    .dmaic-steps { display: flex; flex-direction: column; gap: 0; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; overflow: hidden; margin-bottom: 32px; }
+    .dmaic-step { display: flex; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s; }
+    .dmaic-step:last-child { border-bottom: none; }
+    .dmaic-step:hover { background: rgba(255,255,255,0.02); }
+    .dmaic-letter { width: 72px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 700; color: #6366f1; background: rgba(99,102,241,0.08); border-right: 1px solid rgba(255,255,255,0.07); flex-shrink: 0; padding: 20px; }
+    .dmaic-content { padding: 22px 28px; flex: 1; }
+    .dmaic-phase { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #6b7280; margin-bottom: 4px; }
+    .dmaic-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+    .dmaic-body { font-size: 13.5px; color: #9ca3af; line-height: 1.65; }
+    .dmaic-body strong { color: #e5e7eb; }
+    .dmaic-tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .dmaic-tool { font-size: 11px; padding: 2px 8px; border-radius: 4px; background: rgba(99,102,241,0.12); color: #818cf8; border: 1px solid rgba(99,102,241,0.2); }
+
+    .insight-card { background: rgba(99,102,241,0.08); border-left: 4px solid #6366f1; border-radius: 8px; padding: 20px 24px; margin: 28px 0; }
+    .insight-card.green { background: rgba(34,197,94,0.07); border-color: #22c55e; }
+    .insight-card h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: #9ca3af; margin-bottom: 8px; }
+    .insight-card p { font-size: 15px; line-height: 1.7; }
+
+    .tools-mini { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 32px; }
+    .tool-mini { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 18px; }
+    .tool-mini h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    .tool-mini p { font-size: 12.5px; color: #6b7280; line-height: 1.5; }
+
+    .page-nav { display: flex; justify-content: space-between; margin-top: 60px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .nav-link { padding: 12px 24px; border-radius: 8px; font-size: 14px; transition: all 0.2s ease; color: #9ca3af; }
+    .nav-link:hover { color: white; background: rgba(255,255,255,0.05); }
+    .nav-link.primary { background: #6366f1; color: white; }
+    .nav-link.primary:hover { background: #4f46e5; }
+
+    @media (max-width: 768px) {
+      .page-container { padding: 40px 20px; }
+      .nav-bar { padding: 16px 20px; }
+      .cert-banner { flex-direction: column; }
+      .tools-mini { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <a href="winston-case.html" class="nav-back">← Back to Overview</a>
+    <span class="nav-title">03 · Lean Six Sigma</span>
+  </nav>
+  <div class="page-container">
+    <span class="page-number">03</span>
+    <h1>Lean Six Sigma · DMAIC</h1>
+    <p class="page-subtitle">KPMG-certified Green Belt · Applied to Winston's real operational problems</p>
+
+    <div class="cert-banner">
+      <div class="cert-left">
+        <div class="cert-label">Certification</div>
+        <div class="cert-title">Lean Six Sigma Green Belt</div>
+        <div class="cert-sub">Certified by KPMG · Trained in DMAIC, statistical process control, waste elimination, value stream mapping, and Voice of Customer frameworks.</div>
+      </div>
+      <div class="cert-badge">
+        <div class="cert-sigma">6σ</div>
+        <div class="cert-badge-label">KPMG Certified</div>
+      </div>
+    </div>
+
+    <div class="section-title">DMAIC Applied to Winston's Operations</div>
+    <p class="section-sub">Select a real Winston ops problem see how I'd apply DMAIC to solve it</p>
+
+    <div class="problem-selector">
+      <button class="prob-btn active" onclick="showProblem('rto')"> D2C RTO Reduction</button>
+      <button class="prob-btn" onclick="showProblem('sla')"> B2B SLA Compliance</button>
+      <button class="prob-btn" onclick="showProblem('lead')"> China Lead Time</button>
+    </div>
+
+    <!-- RTO -->
+    <div id="dmaic-rto" class="dmaic-container active">
+      <div class="insight-card" style="margin-bottom:24px;">
+        <h4>Problem Context</h4>
+        <p>Winston sells COD-heavy D2C products. High RTO (Return to Origin) rate = paid fulfillment cost with zero revenue. Even a 3–5% RTO reduction directly improves margin on every order.</p>
+      </div>
+      <div class="dmaic-steps">
+        <div class="dmaic-step"><div class="dmaic-letter">D</div><div class="dmaic-content"><div class="dmaic-phase">Define</div><div class="dmaic-title">Scope the RTO Problem</div><div class="dmaic-body"><strong>Problem statement:</strong> Winston's D2C RTO rate is above industry benchmark, driving up fulfillment costs and reducing net margins per order.<br><br><strong>Project scope:</strong> Shiprocket-fulfilled COD orders · Specific pincode clusters · 3-month analysis window<br><strong>Success metric:</strong> Reduce RTO rate from X% to Y% within 60 days</div><div class="dmaic-tools"><span class="dmaic-tool">SIPOC</span><span class="dmaic-tool">Project Charter</span><span class="dmaic-tool">VoC</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">M</div><div class="dmaic-content"><div class="dmaic-phase">Measure</div><div class="dmaic-title">Baseline Current RTO State</div><div class="dmaic-body"><strong>Data pull:</strong> Shiprocket RTO analytics pincode-wise RTO%, courier-wise RTO%, product-wise RTO%, COD vs prepaid split<br><br><strong>Key metrics:</strong> Overall RTO%, NDR-to-RTO conversion rate, first-attempt delivery rate, average reattempt success rate</div><div class="dmaic-tools"><span class="dmaic-tool">Shiprocket Analytics</span><span class="dmaic-tool">Excel Pivot</span><span class="dmaic-tool">Baseline Sigma</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">A</div><div class="dmaic-content"><div class="dmaic-phase">Analyse</div><div class="dmaic-title">Root Cause Identification</div><div class="dmaic-body"><strong>Pareto analysis:</strong> Top 20% pincodes causing 80% of RTOs identified<br><strong>Fishbone:</strong> Causes mapped wrong address, customer unavailable, courier mishandling, fake COD orders<br><strong>Courier analysis:</strong> RTOs by courier partner identify underperformers in specific zones</div><div class="dmaic-tools"><span class="dmaic-tool">Pareto Chart</span><span class="dmaic-tool">Fishbone</span><span class="dmaic-tool">Hypothesis Testing</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">I</div><div class="dmaic-content"><div class="dmaic-phase">Improve</div><div class="dmaic-title">Targeted Interventions</div><div class="dmaic-body"><strong>Pincode blacklist:</strong> Flag high-RTO pincodes for manual review or prepaid-only<br><strong>NDR SOP tightening:</strong> Mandatory customer call within 12 hours of NDR before RTO<br><strong>Courier reallocation:</strong> Swap underperforming couriers in specific zones with better alternatives<br><strong>COD verification:</strong> OTP-on-delivery or pre-delivery confirmation for high-risk orders</div><div class="dmaic-tools"><span class="dmaic-tool">Shiprocket Rules</span><span class="dmaic-tool">NDR Config</span><span class="dmaic-tool">Poka-Yoke</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">C</div><div class="dmaic-content"><div class="dmaic-phase">Control</div><div class="dmaic-title">Sustain the Gains</div><div class="dmaic-body"><strong>Control chart:</strong> Weekly RTO% tracked against UCL/LCL alert if rate spikes above control limit<br><strong>SOP documentation:</strong> NDR handling SOP, pincode review process, courier evaluation cadence<br><strong>Review cadence:</strong> Monthly ops review with RTO as a KPI dashboard item</div><div class="dmaic-tools"><span class="dmaic-tool">Control Charts</span><span class="dmaic-tool">SOP</span><span class="dmaic-tool">KPI Dashboard</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- SLA -->
+    <div id="dmaic-sla" class="dmaic-container">
+      <div class="insight-card" style="margin-bottom:24px;">
+        <h4>Problem Context</h4>
+        <p>On Amazon/Flipkart, SLA breaches (late dispatch, late delivery) result in listing penalties, suppressed buy-box, and in severe cases, account suspension. SLA compliance is a non-negotiable ops baseline for B2B.</p>
+      </div>
+      <div class="dmaic-steps">
+        <div class="dmaic-step"><div class="dmaic-letter">D</div><div class="dmaic-content"><div class="dmaic-phase">Define</div><div class="dmaic-title">Define SLA Compliance Gaps</div><div class="dmaic-body"><strong>Problem:</strong> Winston's marketplace SLA compliance rate is below target, risking listing visibility and account health scores on Amazon/Flipkart.<br><br><strong>CTQ:</strong> Dispatch-by-time adherence %, Late Dispatch Rate, OTIF (On Time In Full) %, Account Health Score</div><div class="dmaic-tools"><span class="dmaic-tool">CTQ Tree</span><span class="dmaic-tool">SIPOC</span><span class="dmaic-tool">Charter</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">M</div><div class="dmaic-content"><div class="dmaic-phase">Measure</div><div class="dmaic-title">Quantify Compliance Rate</div><div class="dmaic-body"><strong>EasyEcom MIS:</strong> Channel-wise dispatch TAT, SLA breach count by SKU, warehouse-level fulfillment speed<br><strong>Marketplace data:</strong> Seller dashboard Late Dispatch Rate, Cancellation Rate, Account Health Score</div><div class="dmaic-tools"><span class="dmaic-tool">EasyEcom</span><span class="dmaic-tool">Seller Central</span><span class="dmaic-tool">Flipkart Seller Hub</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">A</div><div class="dmaic-content"><div class="dmaic-phase">Analyse</div><div class="dmaic-title">Find Breach Root Causes</div><div class="dmaic-body"><strong>Stratification:</strong> SLA breaches by SKU, warehouse, order volume spike periods<br><strong>Root causes identified:</strong> Inventory misalignment between EasyEcom and physical stock · Picking delays on peak days · Manifest generation bottlenecks · Courier pickup timing mismatches</div><div class="dmaic-tools"><span class="dmaic-tool">Stratification</span><span class="dmaic-tool">5-Why</span><span class="dmaic-tool">VSM</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">I</div><div class="dmaic-content"><div class="dmaic-phase">Improve</div><div class="dmaic-title">Process Fixes</div><div class="dmaic-body"><strong>Inventory buffer rule:</strong> Safety stock minimum set per SKU in EasyEcom to prevent stockout-triggered breaches<br><strong>Manifest SOP:</strong> Cut-off times for manifest generation enforced · Courier pickup pre-confirmed 2 hours prior<br><strong>Peak day prep:</strong> Pre-pack fast-movers during off-peak hours to reduce peak-day TAT</div><div class="dmaic-tools"><span class="dmaic-tool">EasyEcom Rules</span><span class="dmaic-tool">SOP</span><span class="dmaic-tool">Error-Proofing</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">C</div><div class="dmaic-content"><div class="dmaic-phase">Control</div><div class="dmaic-title">Lock in SLA Performance</div><div class="dmaic-body"><strong>Daily SLA dashboard:</strong> Red/Amber/Green status per channel updated each morning<br><strong>Alert system:</strong> Auto-flag orders approaching SLA breach window for manual intervention<br><strong>Weekly review:</strong> SLA compliance % reviewed alongside account health scores</div><div class="dmaic-tools"><span class="dmaic-tool">Dashboard</span><span class="dmaic-tool">Control Limits</span><span class="dmaic-tool">Review Cadence</span></div></div></div>
+      </div>
+    </div>
+
+    <!-- LEAD TIME -->
+    <div id="dmaic-lead" class="dmaic-container">
+      <div class="insight-card" style="margin-bottom:24px;">
+        <h4>Problem Context</h4>
+        <p>Winston's China inbound supply chain has inherent lead time variability factory delays, shipping congestion, customs clearance. Reducing lead time variance reduces stockout risk and enables more responsive product launches.</p>
+      </div>
+      <div class="dmaic-steps">
+        <div class="dmaic-step"><div class="dmaic-letter">D</div><div class="dmaic-content"><div class="dmaic-phase">Define</div><div class="dmaic-title">Scope Lead Time Reduction</div><div class="dmaic-body"><strong>Problem:</strong> High variability in inbound lead times from China OEM vendors causes stockouts and delayed product launches.<br><br><strong>CTQ:</strong> Average lead time (days), Lead Time Standard Deviation, Stockout incidents per quarter, On-time PO delivery rate</div><div class="dmaic-tools"><span class="dmaic-tool">CTQ</span><span class="dmaic-tool">VSM</span><span class="dmaic-tool">SIPOC</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">M</div><div class="dmaic-content"><div class="dmaic-phase">Measure</div><div class="dmaic-title">Map Lead Time Baseline</div><div class="dmaic-body"><strong>Data collection:</strong> PO date → production complete → shipping → customs → delivery for 12 months of orders across vendors<br><strong>Value stream map:</strong> Time breakdown across each supply chain stage factory, port, shipping, customs, inbound logistics</div><div class="dmaic-tools"><span class="dmaic-tool">VSM</span><span class="dmaic-tool">Process Capability</span><span class="dmaic-tool">PO Tracker</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">A</div><div class="dmaic-content"><div class="dmaic-phase">Analyse</div><div class="dmaic-title">Identify Time Waste</div><div class="dmaic-body"><strong>Stage analysis:</strong> Which stage contributes most to variance? Factory delay vs. shipping vs. customs?<br><strong>Vendor comparison:</strong> Lead time variance by vendor informs vendor selection (connects to MCDM in Section 03)<br><strong>Seasonal patterns:</strong> CNY (Chinese New Year) impact, port congestion periods mapped</div><div class="dmaic-tools"><span class="dmaic-tool">Pareto</span><span class="dmaic-tool">Regression</span><span class="dmaic-tool">Pattern Analysis</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">I</div><div class="dmaic-content"><div class="dmaic-phase">Improve</div><div class="dmaic-title">Supply Chain Fixes</div><div class="dmaic-body"><strong>Vendor selection:</strong> Prioritise low-lead-time vendors in MCDM scoring (Lead Time = 22% weight in our model)<br><strong>Advance PO strategy:</strong> Place orders 2-3 weeks earlier ahead of CNY or peak season<br><strong>Shipment tracking:</strong> Milestone-based PO tracking with vendor factory complete, cargo ready, shipped, customs, ETA</div><div class="dmaic-tools"><span class="dmaic-tool">MCDM Vendor Selection</span><span class="dmaic-tool">PO Milestone</span><span class="dmaic-tool">Safety Stock</span></div></div></div>
+        <div class="dmaic-step"><div class="dmaic-letter">C</div><div class="dmaic-content"><div class="dmaic-phase">Control</div><div class="dmaic-title">Sustain Supply Reliability</div><div class="dmaic-body"><strong>Lead time SLA with vendors:</strong> Contractual lead time commitment in PO terms<br><strong>Monthly vendor scorecard:</strong> Lead time performance tracked as part of ongoing vendor performance matrix triggers re-evaluation if breached<br><strong>Safety stock policy:</strong> Minimum buffer stock level set per SKU based on lead time + demand variability</div><div class="dmaic-tools"><span class="dmaic-tool">Vendor Scorecard</span><span class="dmaic-tool">Safety Stock Formula</span><span class="dmaic-tool">Control Chart</span></div></div></div>
+      </div>
+    </div>
+
+    <div class="insight-card green">
+      <h4>Why Six Sigma matters for Winston</h4>
+      <p>Most D2C operations problems are chronic they happen repeatedly because no one has taken the time to measure them properly and fix the root cause. Six Sigma is the antidote. It brings the discipline of Define → Measure → Analyse → Improve → Control to problems that most companies just firefight. That's what I bring to this role.</p>
+    </div>
+
+    <div class="page-nav">
+      <a href="winston-03-vendor.html" class="nav-link">← Vendor Matrix</a>
+      <a href="winston-05-tools.html" class="nav-link primary">Tools Stack →</a>
+    </div>
+  </div>
+
+  <script>
+    function showProblem(name) {
+      document.querySelectorAll('.dmaic-container').forEach(d => d.classList.remove('active'));
+      document.querySelectorAll('.prob-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('dmaic-' + name).classList.add('active');
+      event.target.classList.add('active');
+    }
+  </script>
+</body>
+</html>

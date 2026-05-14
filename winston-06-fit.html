@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Why Me | Winston India</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', -apple-system, sans-serif; line-height: 1.6; background: #0a0f1a; color: #e5e7eb; }
+    a { text-decoration: none; color: inherit; }
+    .nav-bar { display: flex; align-items: center; justify-content: space-between; padding: 20px 40px; background: rgba(10,15,26,0.95); border-bottom: 1px solid rgba(255,255,255,0.1); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); }
+    .nav-back { color: #9ca3af; font-size: 14px; transition: color 0.2s; } .nav-back:hover { color: white; }
+    .nav-title { font-size: 14px; color: #9ca3af; }
+    .page-container { max-width: 900px; margin: 0 auto; padding: 60px 40px 80px; }
+    .page-number { display: inline-block; font-size: 13px; font-weight: 700; color: #6366f1; margin-bottom: 12px; letter-spacing: 2px; background: rgba(99,102,241,0.15); padding: 4px 10px; border-radius: 4px; }
+    h1 { font-size: 36px; font-weight: 700; margin-bottom: 8px; }
+    .page-subtitle { color: #9ca3af; margin-bottom: 48px; }
+
+    .mapping-grid { display: flex; flex-direction: column; gap: 0; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; overflow: hidden; margin-bottom: 48px; }
+    .mapping-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 0; border-bottom: 1px solid rgba(255,255,255,0.07); transition: background 0.2s; }
+    .mapping-row:last-child { border-bottom: none; }
+    .mapping-row:hover { background: rgba(99,102,241,0.04); }
+    .map-left, .map-right { padding: 20px 24px; }
+    .map-left { border-right: 1px solid rgba(255,255,255,0.07); }
+    .map-right { }
+    .map-center { display: flex; align-items: center; justify-content: center; padding: 0 16px; color: #6366f1; font-size: 18px; }
+    .map-label { font-size: 10px; text-transform: uppercase; letter-spacing: 2px; color: #6b7280; margin-bottom: 4px; }
+    .map-text { font-size: 14px; color: #9ca3af; line-height: 1.55; }
+    .map-text strong { color: #e5e7eb; font-size: 15px; display: block; margin-bottom: 3px; }
+
+    .day1-section { margin-bottom: 48px; }
+    .section-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; }
+    .day1-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .day1-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.09); border-radius: 12px; padding: 22px; }
+    .day1-week { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #6366f1; margin-bottom: 8px; }
+    .day1-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+    .day1-card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .day1-card li { font-size: 12.5px; color: #9ca3af; display: flex; gap: 8px; }
+    .day1-card li::before { content: '→'; color: #6366f1; flex-shrink: 0; font-size: 11px; margin-top: 2px; }
+
+    .closing-block { background: linear-gradient(135deg, rgba(99,102,241,0.12), rgba(139,92,246,0.08)); border: 1px solid rgba(99,102,241,0.3); border-radius: 16px; padding: 40px; margin-bottom: 40px; text-align: center; }
+    .closing-block h2 { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+    .closing-block p { font-size: 16px; color: #9ca3af; line-height: 1.8; max-width: 600px; margin: 0 auto 28px; }
+    .closing-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 26px; border-radius: 8px; font-size: 14px; font-weight: 500; transition: all 0.2s; cursor: pointer; border: none; font-family: inherit; }
+    .btn-primary { background: #6366f1; color: white; }
+    .btn-primary:hover { background: #4f46e5; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99,102,241,0.35); }
+    .btn-secondary { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.2); }
+    .btn-secondary:hover { border-color: #6366f1; background: rgba(99,102,241,0.1); }
+
+    .nav-footer { display: flex; justify-content: space-between; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); }
+    .nav-link { padding: 12px 24px; border-radius: 8px; font-size: 14px; transition: all 0.2s ease; color: #9ca3af; }
+    .nav-link:hover { color: white; background: rgba(255,255,255,0.05); }
+    .nav-link.primary { background: #6366f1; color: white; }
+    .nav-link.primary:hover { background: #4f46e5; }
+
+    @media (max-width: 768px) {
+      .page-container { padding: 40px 20px 60px; }
+      .nav-bar { padding: 16px 20px; }
+      .mapping-row { grid-template-columns: 1fr; }
+      .map-center { padding: 8px; transform: rotate(90deg); }
+      .day1-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav-bar">
+    <a href="winston-case.html" class="nav-back">← Back to Overview</a>
+    <span class="nav-title">05 · Why I'm the Right Hire</span>
+  </nav>
+  <div class="page-container">
+    <span class="page-number">05</span>
+    <h1>Why I'm the Right Hire</h1>
+    <p class="page-subtitle">A direct mapping of my background to Winston's real operational challenges</p>
+
+    <!-- SKILLS MAPPING TABLE -->
+    <div class="mapping-grid">
+      <div class="mapping-row" style="background:rgba(255,255,255,0.02);">
+        <div class="map-left"><span class="map-label" style="color:#6366f1;">Winston Challenge</span></div>
+        <div class="map-center"></div>
+        <div class="map-right"><span class="map-label" style="color:#22c55e;">What I Bring</span></div>
+      </div>
+
+      <div class="mapping-row">
+        <div class="map-left"><span class="map-label">B2B Marketplace Ops</span><div class="map-text"><strong>Multi-channel inventory sync, SLA compliance, payment reconciliation across Amazon/Flipkart/Meesho</strong></div></div>
+        <div class="map-center">→</div>
+        <div class="map-right"><span class="map-label">My Background</span><div class="map-text"><strong>Tata 1mg reconciliation experience</strong> + EasyEcom understanding payment reconciliation, SLA tracking, MIS reporting are my exact experience.</div></div>
+      </div>
+      <div class="mapping-row">
+        <div class="map-left"><span class="map-label">China Inbound Sourcing</span><div class="map-text"><strong>Evaluating OEM manufacturers across cost, lead time, quality, MOQ objectively</strong></div></div>
+        <div class="map-center">→</div>
+        <div class="map-right"><span class="map-label">My Background</span><div class="map-text"><strong>Hybrid Fuzzy AHP–TOPSIS framework</strong> built and applied on 30 vendors. This exact methodology, deployed on Winston's China suppliers, is my strongest differentiator.</div></div>
+      </div>
+      <div class="mapping-row">
+        <div class="map-left"><span class="map-label">New Product Launches</span><div class="map-text"><strong>Stage-gate ops for new SKU launches vendor, QC, inbound, listing readiness</strong></div></div>
+        <div class="map-center">→</div>
+        <div class="map-right"><span class="map-label">My Background</span><div class="map-text"><strong>3 NPD projects at Tata 1mg</strong> ACV, Probiotics, Magnesium Glycinate.  ops ownership on each, from vendor brief to live listing.</div></div>
+      </div>
+      <div class="mapping-row">
+        <div class="map-left"><span class="map-label">Process Improvement</span><div class="map-text"><strong>Identifying ops inefficiencies and fixing them systematically not just firefighting</strong></div></div>
+        <div class="map-center">→</div>
+        <div class="map-right"><span class="map-label">My Background</span><div class="map-text"><strong>KPMG-certified Lean Six Sigma Green Belt</strong> DMAIC, VSM, control charts, Poka-Yoke. I don't just find problems; I measure, analyse, and structurally fix them.</div></div>
+      </div>
+      <div class="mapping-row">
+        <div class="map-left"><span class="map-label">Data-Backed Decisions</span><div class="map-text"><strong>Moving beyond gut-feel to structured, quantifiable decision-making in operations</strong></div></div>
+        <div class="map-center">→</div>
+        <div class="map-right"><span class="map-label">My Background</span><div class="map-text"><strong>Big Data Analytics specialization + MCDM + Supply Chain Analytics</strong> I bring quantitative rigour to operations decisions that most ops people make on intuition alone.</div></div>
+      </div>
+    </div>
+
+
+
+    <!-- CLOSING CTA -->
+    <div class="closing-block">
+      <h2>Ready to contribute from Day 1</h2>
+      <p>I built this entire portfolio six sections, live charts, interactive frameworks in 48 hours of understanding Winston's business. That's the kind of initiative, depth, and execution speed I bring to this role every day.</p>
+      <div class="closing-btns">
+        <a href="winston-case.html" class="btn btn-secondary">← Back to Overview</a>
+        <a href="index.html" class="btn btn-primary">Return to Portfolio</a>
+      </div>
+    </div>
+
+    <div class="nav-footer">
+      <a href="winston-05-tools.html" class="nav-link">← Tools Stack</a>
+      <a href="winston-case.html" class="nav-link primary">Full Overview →</a>
+    </div>
+  </div>
+</body>
+</html>
